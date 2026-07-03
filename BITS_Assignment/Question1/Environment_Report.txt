@@ -1,0 +1,62 @@
+1. Display username
+
+Command: whoami
+Output: codespace 
+
+Observation:
+Shows the currently logged-in user account.
+This confirms the identity of the active Linux user.
+
+2. Display groups
+
+Command: groups
+Output: codespace pipx python oryx golang docker sdkman rvm php conda nvs nvm hugo ssh
+
+Observation:
+Lists all groups associated with the current user.
+These groups determine what resources the user can access.
+
+3. Display current shell
+
+Command: echo $SHELL
+Output: /bin/bash
+
+Observation:
+Displays the default login shell.
+Most Ubuntu systems use /bin/bash.
+
+4. Display working directory
+
+Command: pwd
+Output: /workspaces/BITS-Assignment
+
+Observation:
+Shows the absolute path of the current directory.
+It helps identify where commands are being executed.
+
+5. List files
+
+Command: ls -lah
+Output: total 20K
+        drwxrwxrwx+ 4 codespace root      4.0K Jul  3 16:46 .
+        drwxr-xrwx+ 5 codespace root      4.0K Jul  3 16:45 ..
+        drwxrwxrwx+ 8 codespace root      4.0K Jul  3 16:45 .git
+        drwxrwxrwx+ 7 codespace codespace 4.0K Jul  3 16:46 BITS_Assignment
+        -rw-rw-rw-  1 codespace root        17 Jul  3 16:44 README.md
+
+Observation:
+Lists all files including hidden ones.
+Shows permissions, owner, size, and modification date.
+
+6. Verify network connectivity
+
+Command: ping -c 4 google.com
+Output: PING google.com (142.250.146.102) 56(84) bytes of data.
+
+        --- google.com ping statistics ---
+        4 packets transmitted, 0 received, 100% packet loss, time 3095ms
+
+Observation:
+ping received no replies (100% packet loss), indicating ICMP traffic is blocked in this 
+Codespaces sandbox environment, even though the domain resolved correctly to an 
+IP address — suggesting DNS works but ICMP is filtered by the network/firewall.

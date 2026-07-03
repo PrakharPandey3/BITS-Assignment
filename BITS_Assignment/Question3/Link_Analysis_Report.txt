@@ -1,0 +1,73 @@
+1. Create file
+
+Command: echo "Linux Lab" > original.txt
+
+Observation:
+Creates a file containing sample text.
+
+
+2. Create hard link
+
+Command: ln original.txt hardlink.txt
+
+Observation:
+Creates another filename pointing to the same inode.
+
+
+3. Create symbolic link
+
+Command: ln -s original.txt symlink.txt
+
+Observation:
+Creates a shortcut pointing to the original file.
+
+
+4. Display inode numbers
+
+Command: ls -li
+Output: total 12
+        1310808 -rw-rw-rw-  1 codespace codespace    0 Jul  3 16:46 Link_Analysis_Report.txt
+        1310817 -rw-rw-rw-  2 codespace codespace   10 Jul  3 17:15 hardlink.txt
+        1310817 -rw-rw-rw-  2 codespace codespace   10 Jul  3 17:15 original.txt
+        1310799 drwxrwxrwx+ 2 codespace codespace 4096 Jul  3 16:46 screenshots
+        1310818 lrwxrwxrwx  1 codespace codespace   12 Jul  3 17:16 symlink.txt -> original.txt
+
+Observation:
+Hard link shares the same inode as the original.
+Symbolic link has a different inode.
+
+
+5. Display metadata
+
+Command: stat original.txt
+         stat hardlink.txt
+         stat symlink.txt
+
+Observation:
+Displays ownership, inode, timestamps, and permissions.
+
+
+6. Delete original
+
+Command: rm original.txt
+
+Observation:
+Original file removed.
+
+
+7. Verify hard link
+
+Command: cat hardlink.txt
+Output: Linux Lab
+
+Observation:
+Hard link still works.
+
+
+8. Verify symbolic link
+
+Command: cat symlink.txt
+Output: cat: symlink.txt: No such file or directory
+
+Observation:
+Symbolic link becomes broken because its target no longer exists.

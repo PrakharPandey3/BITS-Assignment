@@ -1,0 +1,73 @@
+1. Create workspace
+
+Command: mkdir -p ProjectWorkspace/docs
+         mkdir -p ProjectWorkspace/src
+         mkdir -p ProjectWorkspace/logs
+
+Observation:
+Created project workspace with three subdirectories.
+This structure separates documentation, source code, and logs.
+
+
+2. View permissions
+
+Command: ls -ld ProjectWorkspace
+         ls -l ProjectWorkspace
+Output: drwxrwxrwx+ 5 codespace codespace 4096 Jul  3 16:59 ProjectWorkspace
+
+        total 12
+        drwxrwxrwx+ 2 codespace codespace 4096 Jul  3 16:59 docs
+        drwxrwxrwx+ 2 codespace codespace 4096 Jul  3 16:59 logs
+        drwxrwxrwx+ 2 codespace codespace 4096 Jul  3 16:59 src
+
+Observation:
+Displays default permissions assigned by Linux.
+Permissions depend on the current umask.
+
+
+3. Create sample file
+
+Command: touch ProjectWorkspace/docs/project.txt
+
+Observation:
+Creates an empty project document.
+
+
+4. Check permissions
+
+Command: ls -l ProjectWorkspace/docs
+Output: total 0
+        -rw-r--r-- 1 codespace codespace 0 Jul 3 17:01 project.txt
+
+Observation:
+Displays permissions before modification.
+
+
+5. Change permissions
+
+Command: chmod 750 ProjectWorkspace
+         chmod 640 ProjectWorkspace/docs/project.txt
+
+Observation:
+Permissions now restrict access.
+Only owner has full access while others have limited or no permissions.
+
+
+6. Display ownership
+
+Command: ls -ld ProjectWorkspace
+Output: drwxr-x---+ 5 codespace codespace 4096 Jul  3 16:59 ProjectWorkspace
+
+Observation:
+Shows owner and group.
+Ownership determines administrative control over files.
+
+
+7. Display umask
+
+Command: umask
+Output: 0022
+
+Observation:
+Displays default permission mask.
+The umask removes default permissions from newly created files.
